@@ -1,6 +1,6 @@
-# Pathway `PyObjectWrapper` Untrusted Deserialization (CWE-502 / RCE)
+# Pathway Live Data Framework (`pathwaycom/pathway`) `PyObjectWrapper` Untrusted Deserialization (CWE-502 / RCE)
 
-Public coordinated-disclosure reference for an unpatched Remote Code Execution (RCE) vulnerability in [`pathwaycom/pathway`](https://github.com/pathwaycom/pathway).
+Public coordinated-disclosure reference for an unpatched Remote Code Execution (RCE) vulnerability in the **Pathway** framework ([Pathway Live Data Framework](https://pathway.com/), GitHub: [`pathwaycom/pathway`](https://github.com/pathwaycom/pathway), PyPI: [`pathway`](https://pypi.org/project/pathway/)).
 
 - **Researcher:** `canhnguyen26` (`dotlinux26`)
 - **Affected Package:** `pathway` (`<= v0.34.0`, unpatched on `main` as of `2026-12-10`)
@@ -34,7 +34,7 @@ Until Pathway ships cryptographic verification (such as the HMAC signature desig
 
 - **2026-08-11:** Initial private vulnerability report (`v0.32.1` + `master` commit `e58b8148e91e7883b797383802861dbc5384f5ee`) and end-to-end PoC sent privately to Pathway (`contact@pathway.com`).
 - **2026-08-16 / 2026-08-20 / 2026-09-09:** Follow-ups sent regarding receipt, attribution clarification, and disclosure status.
-- **2026-09-16:** Pathway engineer Sergey Kulik (`sergey@pathway.com`) independently confirmed the vulnerability and arbitrary code execution impact (*"If a connector reads a PyObjectWrapper value from a source, and an attacker controls the bytes of that value, they can indeed cause arbitrary code to run in the engine process"*), stated an HMAC-based fix was in progress, and requested keeping the issue private until release.
+- **2026-09-16:** Pathway engineer Sergey Kulik (`sergey@pathway.com`, *"I work on the Pathway framework"*) independently confirmed the vulnerability and arbitrary code execution impact (*"If a connector reads a PyObjectWrapper value from a source, and an attacker controls the bytes of that value, they can indeed cause arbitrary code to run in the engine process"*), stated an HMAC-based fix was in progress, and requested keeping the issue private until release.
 - **2026-09-16 / 2026-09-17:** Requested researcher credit and CVE coordination; VulnCheck (`wsparks@vulncheck.com`, submission `8c72363e-4814-4324-a326-cc1801836694`) confirmed willingness to assign a CVE once a public reference is available.
 - **2026-10-06:** VulnCheck advised allowing additional time under its **120-day** disclosure timeline (ending **2026-12-09**).
 - **2026-11-05 / 2026-11-06:** Reviewed Pathway `v0.33.1`; `src/engine/py_object_wrapper.rs` remained unpatched with no HMAC check. No further response received from Pathway since `2026-09-16`.
