@@ -3,7 +3,7 @@
 Public coordinated-disclosure reference for an unpatched Remote Code Execution (RCE) vulnerability in [`pathwaycom/pathway`](https://github.com/pathwaycom/pathway).
 
 - **Researcher:** `canhnguyen26` (`dotlinux26`)
-- **Affected Package:** `pathway` (`<= v0.33.1`, unpatched on `main` as of `2026-12-10`)
+- **Affected Package:** `pathway` (`<= v0.34.0`, unpatched on `main` as of `2026-12-10`)
 - **Primary CWE:** CWE-502 (Deserialization of Untrusted Data)
 - **Secondary CWE:** CWE-184 (Incomplete List of Disallowed Inputs)
 - **CVSS v3.1:** `8.8 (High)` - `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H` (`9.8 Critical` when the input connector accepts unauthenticated writes)
@@ -38,5 +38,6 @@ Until Pathway ships cryptographic verification (such as the HMAC signature desig
 - **2026-09-16 / 2026-09-17:** Requested researcher credit and CVE coordination; VulnCheck (`wsparks@vulncheck.com`, submission `8c72363e-4814-4324-a326-cc1801836694`) confirmed willingness to assign a CVE once a public reference is available.
 - **2026-10-06:** VulnCheck advised allowing additional time under its **120-day** disclosure timeline (ending **2026-12-09**).
 - **2026-11-05 / 2026-11-06:** Reviewed Pathway `v0.33.1`; `src/engine/py_object_wrapper.rs` remained unpatched with no HMAC check. No further response received from Pathway since `2026-09-16`.
+- **2026-12-08:** Pathway released `v0.34.0` (`2992ef5fde4776b4f5f6da25bbfa8a8506d0b491`); `CHANGELOG.md` and `src/engine/py_object_wrapper.rs` still contain no `PyObjectWrapper` / HMAC fix.
 - **2026-12-09:** 120-day coordinated disclosure window elapsed.
-- **2026-12-10:** Verified `src/engine/py_object_wrapper.rs` on `pathwaycom/pathway` `main` still has no commits since `2026-07-31` (`89d0433ff4d4d85ed292ddd3e9d6b6c9b7e7b012`). Published this repository and flipped both Gists to public for CVE assignment.
+- **2026-12-10:** Verified `src/engine/py_object_wrapper.rs` on `pathwaycom/pathway` `main` still has no commits since `2026-07-31` (`89d0433ff4d4d85ed292ddd3e9d6b6c9b7e7b012`), and `parse_bincoded_value` (`src/connectors/data_format/mod.rs`) still passes decoded bytes straight to `bincode::deserialize::<Value>` -> `pickle.loads`. Published this repository and flipped both Gists to public for CVE assignment.
