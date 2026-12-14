@@ -1,12 +1,15 @@
-# Pathway Live Data Framework (`pathwaycom/pathway`) `PyObjectWrapper` Untrusted Deserialization (CWE-502 / RCE)
+# CVE-2026-150220: Pathway Live Data Framework (`pathwaycom/pathway`) `PyObjectWrapper` Untrusted Deserialization (CWE-502 / RCE)
 
-Public coordinated-disclosure reference for an unpatched Remote Code Execution (RCE) vulnerability in the **Pathway** framework ([Pathway Live Data Framework](https://pathway.com/), GitHub: [`pathwaycom/pathway`](https://github.com/pathwaycom/pathway), PyPI: [`pathway`](https://pypi.org/project/pathway/)).
+Public coordinated-disclosure reference for **CVE-2026-150220**, an unpatched Remote Code Execution (RCE) vulnerability in the **Pathway** framework ([Pathway Live Data Framework](https://pathway.com/), GitHub: [`pathwaycom/pathway`](https://github.com/pathwaycom/pathway), PyPI: [`pathway`](https://pypi.org/project/pathway/)).
 
-- **Researcher:** `canhnguyen26` (`dotlinux26`)
-- **Affected Package:** `pathway` (`<= v0.34.0`, unpatched on `main` as of `2026-12-10`)
+- **CVE ID:** [`CVE-2026-150220`](https://www.cve.org/CVERecord?id=CVE-2026-150220)
+- **VulnCheck Advisory:** [Pathway 0.17.0 - 0.34.0 RCE via PyObjectWrapper Deserialization](https://www.vulncheck.com/advisories/pathway-0.17.0-0.34.0-rce-via-pyobjectwrapper-deserialization)
+- **Researcher / Credit:** `dotlinux26` (Nguyen Duc Canh / `canhnguyen26`)
+- **Affected Package & Versions:** `pathway` (`>= 0.17.0, <= 0.34.0`, unpatched on `main` as of `2026-12-10`)
 - **Primary CWE:** CWE-502 (Deserialization of Untrusted Data)
 - **Secondary CWE:** CWE-184 (Incomplete List of Disallowed Inputs)
-- **CVSS v3.1:** `8.8 (High)` - `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H` (`9.8 Critical` when the input connector accepts unauthenticated writes)
+- **CVSS v4.0 (CNA / VulnCheck):** `7.7 (High)` - `CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N`
+- **CVSS v3.1 (Researcher Estimate):** `8.8 (High)` - `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H` (`9.8 Critical` when the input connector accepts unauthenticated writes)
 - **Original Gists:**
   - Technical Advisory & Harness: https://gist.github.com/dotlinux26/e2f6352989904eac928fdb27e233bb5b
   - End-to-End PoC (`pathway==0.32.1`): https://gist.github.com/dotlinux26/a7881fe96da2974b496bfab622c399be
@@ -41,3 +44,4 @@ Until Pathway ships cryptographic verification (such as the HMAC signature desig
 - **2026-12-08:** Pathway released `v0.34.0` (`2992ef5fde4776b4f5f6da25bbfa8a8506d0b491`); `CHANGELOG.md` and `src/engine/py_object_wrapper.rs` still contain no `PyObjectWrapper` / HMAC fix.
 - **2026-12-09:** 120-day coordinated disclosure window elapsed.
 - **2026-12-10:** Verified `src/engine/py_object_wrapper.rs` on `pathwaycom/pathway` `main` still has no commits since `2026-07-31` (`89d0433ff4d4d85ed292ddd3e9d6b6c9b7e7b012`), and `parse_bincoded_value` (`src/connectors/data_format/mod.rs`) still passes decoded bytes straight to `bincode::deserialize::<Value>` -> `pickle.loads`. Published this repository and flipped both Gists to public for CVE assignment.
+- **2026-12-14:** VulnCheck officially assigned and published **CVE-2026-150220** covering `pathway >= 0.17.0, <= 0.34.0` (CVSS v4.0 `7.7 High`), crediting `dotlinux26 (Nguyen Duc Canh)`, and published the [VulnCheck Advisory](https://www.vulncheck.com/advisories/pathway-0.17.0-0.34.0-rce-via-pyobjectwrapper-deserialization).
